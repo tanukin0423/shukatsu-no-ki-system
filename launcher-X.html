@@ -130,8 +130,6 @@ body{
 .coral .btn-icon{background:var(--coral-pale);color:var(--coral);}
 .purple .btn-icon{background:var(--purple-pale);color:var(--purple);}
 .btn-name{font-size:0.78rem;font-weight:700;color:var(--text);line-height:1.3;}
-.btn-date{font-size:0.56rem;color:var(--tl);margin-top:3px;letter-spacing:0.02em;opacity:.85;}
-.sec-note{font-size:0.66rem;color:var(--tl);line-height:1.5;margin:-2px 2px 8px;padding:5px 9px;background:#f6f8f4;border-left:3px solid var(--amber);border-radius:3px;}
 .btn-desc{font-size:0.63rem;color:var(--tl);margin-top:2px;line-height:1.35;}
 .badge-free{
   position:absolute;top:6px;right:7px;
@@ -480,6 +478,11 @@ body{
         <div class="btn-icon">☁️</div>
         <div class="btn-body"><div class="btn-name">カルテ v5</div><div class="btn-desc">Firebase・判定バッジ付き</div></div>
       </button>
+      <button class="btn amber" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/karte_v4.html','カルテ v4','📄','基本版（バックアップ）')">
+        
+        <div class="btn-icon">📄</div>
+        <div class="btn-body"><div class="btn-name">カルテ v4</div><div class="btn-desc">基本版（バックアップ）</div></div>
+      </button>
       <button class="btn coral" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/admin.html','管理画面','🔧','カレンダー・相談員設定')">
         
         <div class="btn-icon">🔧</div>
@@ -505,16 +508,6 @@ body{
         <div class="btn-icon">📄</div>
         <div class="btn-body"><div class="btn-name">Word転写ツール</div><div class="btn-desc">ガクチカ・自己PRをカルテv5へ</div></div>
       </button>
-      <button class="btn amber" onclick="showQrCard('mondo-prompt-tool.html','想定問答プロンプト作成','🎤','企業名・職種・ESから投稿文を生成')">
-        
-        <div class="btn-icon">🎤</div>
-        <div class="btn-body"><div class="btn-name">想定問答プロンプト作成</div><div class="btn-desc">企業名・職種・ESから投稿文を生成</div></div>
-      </button>
-      <button class="btn green" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/mensetsu-soutei.html','面接想定問答メーカー','🗣️','15問・鋭いツッコミ3問・聖域指定｜相談員用')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🗣️</div>
-        <div class="btn-body"><div class="btn-name">面接想定問答メーカー</div><div class="btn-desc">15問・ツッコミ3問・聖域指定</div></div>
-      </button>
     </div>
 
     <div class="section-label">🌱 学生向けツール</div>
@@ -528,11 +521,6 @@ body{
         
         <div class="btn-icon">🌱</div>
         <div class="btn-body"><div class="btn-name">ES最強作成支援ツール</div><div class="btn-desc">STAR+WHY+F&C｜6ツール完備</div></div>
-      </button>
-      <button class="btn coral" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/kintaroame-checker.html','金太郎飴チェッカー','🍬','誰でも書ける文章になっていないか診断')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🍬</div>
-        <div class="btn-body"><div class="btn-name">金太郎飴チェッカー</div><div class="btn-desc">問いかけ→あなたの答え→修正版で磨く</div></div>
       </button>
       <button class="btn amber" onclick="showQrCard('https://tanukin0423.github.io/meta-assessment/','メタアセスメント','🧠','自己分析・強み発見ツール')">
         
@@ -548,21 +536,6 @@ body{
         
         <div class="btn-icon">🌳</div>
         <div class="btn-body"><div class="btn-name">職業マトリクス16分割 🆕</div><div class="btn-desc">112職種・職種検索・jobtag連携</div></div>
-      </button>
-      <button class="btn teal" onclick="showQrCard('https://tanukin0423.github.io/shokugyo-matrix/jobmatrix_556.html','職種マトリクス556','🗂️','556職種の詳細版・jobtag連携')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🗂️</div>
-        <div class="btn-body"><div class="btn-name">職種マトリクス556</div><div class="btn-desc">556職種の詳細版・jobtag連携</div></div>
-      </button>
-      <button class="btn green" onclick="showQrCard('https://script.google.com/a/macros/tama.ac.jp/s/AKfycbxhUtemHBauYtG43l1oA1Z1i8DPyzwR7jFsJX0lAb8tSvg65I4aLo2cb03SL2eTmiN0/exec','新適職診断（企業探し直結編）','🧭','112問・関連職業とjob tag・就活サイトへ直結（学内限定）')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🧭</div>
-        <div class="btn-body"><div class="btn-name">新適職診断（企業探し直結編）</div><div class="btn-desc">112問・関連職業とjob tag・就活サイトへ直結（学内限定）</div></div>
-      </button>
-      <button class="btn green" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/shigoto-hint-a4.pdf','仕事選びのヒント（A4両面PDF）','📄','業界研究セミナー配布資料・スマホ版QR入り','https://tanukin0423.github.io/shukatsu-no-ki-system/shigoto-hint-a4.pdf')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">📄</div>
-        <div class="btn-body"><div class="btn-name">仕事選びのヒント（A4両面PDF）</div><div class="btn-desc">業界研究セミナー配布資料・スマホ版QR入り</div></div>
       </button>
       <button class="btn blue" onclick="showQrCard('https://tanukin0423.github.io/meta-assessment/jobtag-catalog-ver6.html','jobtagカタログ','📚','職業情報・適職リンク集')">
         
@@ -589,11 +562,6 @@ body{
         <div class="btn-icon">💻</div>
         <div class="btn-body"><div class="btn-name">IT職種マップ</div><div class="btn-desc">IT業界の職種を体系整理</div></div>
       </button>
-      <button class="btn blue" onclick="showQrCard('https://tanukin0423.github.io/lesson-pr/','プログラム学習サイト','🌐','HTML・CSS・JS 全9冊・90レッスン')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🌐</div>
-        <div class="btn-body"><div class="btn-name">プログラム学習サイト</div><div class="btn-desc">HTML・CSS・JS 全9冊・90レッスン</div></div>
-      </button>
       <button class="btn amber" onclick="showQrCard('https://tanukin0423.github.io/semi-setsumeishiryou-2026/','ガントチャート','📊','28卒 就活タイムライン')">
         
         <div class="btn-icon">📊</div>
@@ -603,6 +571,11 @@ body{
         
         <div class="btn-icon">🔍</div>
         <div class="btn-body"><div class="btn-name">Webテスト見分け方ガイド</div><div class="btn-desc">URL判別・業界別傾向・受検前チェック</div></div>
+      </button>
+      <button class="btn green" onclick="showQrCard('https://tanukin0423.github.io/hikki-drill/','筆記ドリル（アプリ版）','✏️','609問・解説つき・PDF印刷つき')">
+        <span class="badge-new">NEW</span>
+        <div class="btn-icon">✏️</div>
+        <div class="btn-body"><div class="btn-name">筆記ドリル</div><div class="btn-desc">609問・PDF印刷つき</div><div class="btn-desc" style="font-size:0.58rem;opacity:.75">11/30作成｜動画と同じ問題</div></div>
       </button>
       <button class="btn blue" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-6-test/','筆記対策ドリル 完全版','📝','SPI3・TG-WEB・玉手箱等 6種別')">
         
@@ -619,11 +592,6 @@ body{
         <div class="btn-icon">🎭</div>
         <div class="btn-body"><div class="btn-name">性格診断テスト</div><div class="btn-desc">就活に活かす性格タイプ診断</div></div>
       </button>
-      <button class="btn green" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/spi-douga-navi.html','筆記対策 動画ナビ','🎬','桐生SPIチャンネル 16分野69本｜分野別・ブック印刷')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🎬</div>
-        <div class="btn-body"><div class="btn-name">筆記対策 動画ナビ</div><div class="btn-desc">桐生SPIチャンネル 16分野69本｜分野別・ブック印刷</div></div>
-      </button>
     </div>
 
     <div class="section-label">🌱 企業研究・インターン・ES対策 <span style="font-size:0.6rem;font-weight:700;color:var(--amber);background:var(--amber-pale);border:1px solid var(--amber);border-radius:4px;padding:1px 5px;margin-left:4px;letter-spacing:0.04em;">NEW</span></div>
@@ -637,11 +605,6 @@ body{
         <span class="badge-new">NEW</span>
         <div class="btn-icon">🗺️</div>
         <div class="btn-body"><div class="btn-name">できることMAP</div><div class="btn-desc">使い方をパネルで一覧・学生への配布にも</div></div>
-      </button>
-      <button class="btn green" onclick="showQrCard('https://tanukin0423.github.io/kigyo_kenkyu_app/','説明会の前後 企業研究プロンプトメーカー','🏢','3年生向け｜説明会の前後で企業名・職種を入れてAI用プロンプトを作る')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🏢</div>
-        <div class="btn-body"><div class="btn-name">説明会の前後 企業研究プロンプトメーカー</div><div class="btn-desc">企業名・職種を入れる→AIに貼る。「前」は調べて質問づくり、「後」はメモ整理。上のGENより説明会に特化・3年生向け</div><div class="btn-date">作成 2026/11/30</div></div>
       </button>
     </div>
 
@@ -666,28 +629,6 @@ body{
         
         <div class="btn-icon">🌱</div>
         <div class="btn-body"><div class="btn-name">ES添削プロンプト作成</div><div class="btn-desc">API不要｜どのAIでも使える</div></div>
-      </button>
-      <button class="btn coral" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/es-tensaku-prompt-tool.html','ES添削プロンプト作成ツール v8','🖍️','相談員用｜通常・急ぎ・一発完成・赤字添削の4モード')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🖍️</div>
-        <div class="btn-body"><div class="btn-name">ES添削プロンプト作成ツール v8</div><div class="btn-desc">相談員用｜4モード・赤字添削つき</div></div>
-      </button>
-    </div>
-
-    <div class="section-label">🎤 AI面接官・壁打ち相談 <span style="font-size:0.6rem;font-weight:700;color:var(--amber);background:var(--amber-pale);border:1px solid var(--amber);border-radius:4px;padding:1px 5px;margin-left:4px;letter-spacing:0.04em;">NEW</span></div>
-    <div class="grid">
-      <button class="btn green" onclick="showQrCard('https://kitayama-tama.github.io/mensetsu-renshu/','スマホで模擬面接','📱','AIアプリの音声モードで24時間リアル面接練習')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">📱</div>
-        <div class="btn-body"><div class="btn-name">スマホで模擬面接</div><div class="btn-desc">音声でリアル練習・テーマ別10本</div></div>
-      </button>
-      <button class="btn coral" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/mensetsukan-ai-gakusei.html','面接官AI（学生用）','🎤','テキスト版｜体験談の深掘り・複数相談を管理・先生へ提出')">
-        <div class="btn-icon">🎤</div>
-        <div class="btn-body"><div class="btn-name">面接官AI（学生用）</div><div class="btn-desc">テキスト版｜体験談の深掘り・先生へ提出</div></div>
-      </button>
-      <button class="btn purple" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/mensetsukan-ai-kyoin.html','面接官AI（教員用）','🧑‍🏫','テキスト版｜提出ログ確認＋ライブ壁打ち相談')">
-        <div class="btn-icon">🧑‍🏫</div>
-        <div class="btn-body"><div class="btn-name">面接官AI（教員用）</div><div class="btn-desc">テキスト版｜提出ログ確認＋壁打ち</div></div>
       </button>
     </div>
 
@@ -755,76 +696,6 @@ body{
       </button>
     </div>
     <!-- お役立ちシリーズ 追加用コメント（ここに btn を追加していく） -->
-
-    <div class="section-label">🧭 ES作成ナビ <span style="font-size:0.6rem;font-weight:700;color:var(--amber);background:var(--amber-pale);border:1px solid var(--amber);border-radius:4px;padding:1px 5px;margin-left:4px;letter-spacing:0.04em;">NEW</span></div>
-    <div class="sec-note">ESを「作る」ためのナビ。ここで書く材料を整えてから、下のWordシートに進むと迷いません。</div>
-    <div class="grid">
-      <button class="btn green" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/es-sakusei-navi-v2.html','ES作成ナビ v2','🧭','面接官の心の声つき｜深掘り→仕上げの二段階｜ひとりでも面談でも')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🧭</div>
-        <div class="btn-body"><div class="btn-name">ES作成ナビ v2</div><div class="btn-desc">旧ナビに「心の声」・二段階依頼文・強みと経験の選び方（入口）を追加</div><div class="btn-date">作成 2026/11/14</div></div>
-      </button>
-    </div>
-
-    <div class="section-label">📋 ESライティングシート（Word・面接官の心の声つき） <span style="font-size:0.6rem;font-weight:700;color:var(--amber);background:var(--amber-pale);border:1px solid var(--amber);border-radius:4px;padding:1px 5px;margin-left:4px;letter-spacing:0.04em;">NEW</span></div>
-    <div class="sec-note">【新】空欄のWord。右側に「面接官が次に聞きたいこと」を印字。①結論→②Why→③説明→④壁→⑤How→⑤-2 More &amp; Better→⑥結果。面談で配って一緒に書く／印刷して手書き用。</div>
-    <div class="grid">
-      <button class="btn coral" onclick="showQrCard('https://github.com/tanukin0423/shukatsu-no-ki-system/raw/main/es-writing-1-gakuchika-igai.docx','ESライティングシート ガクチカ（学業以外）','🎯','心の声つき・空欄版｜バイト・サークル・部活（Word）')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🎯</div>
-        <div class="btn-body"><div class="btn-name">ガクチカ（学業以外）</div><div class="btn-desc">印刷・手書き用の空欄版（Word）</div><div class="btn-date">作成 2026/11/14</div></div>
-      </button>
-      <button class="btn teal" onclick="showQrCard('https://github.com/tanukin0423/shukatsu-no-ki-system/raw/main/es-writing-2-gakuchika-gakugyo.docx','ESライティングシート ガクチカ（学業）','🎓','心の声つき・空欄版｜ゼミ・研究・授業（Word）')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🎓</div>
-        <div class="btn-body"><div class="btn-name">ガクチカ（学業）</div><div class="btn-desc">印刷・手書き用の空欄版（Word）</div><div class="btn-date">作成 2026/11/14</div></div>
-      </button>
-      <button class="btn amber" onclick="showQrCard('https://github.com/tanukin0423/shukatsu-no-ki-system/raw/main/es-writing-3-jikopr-hakki.docx','ESライティングシート 自己PR（強み発揮型）','🌟','心の声つき・空欄版｜強みを発揮した場面（Word）')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🌟</div>
-        <div class="btn-body"><div class="btn-name">自己PR（強み発揮型）</div><div class="btn-desc">印刷・手書き用の空欄版（Word）</div><div class="btn-date">作成 2026/11/14</div></div>
-      </button>
-      <button class="btn green" onclick="showQrCard('https://github.com/tanukin0423/shukatsu-no-ki-system/raw/main/es-writing-4-jikopr-ikusei.docx','ESライティングシート 自己PR（強み育成型）','🌱','心の声つき・空欄版｜時間をかけて育てた強み（Word）')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🌱</div>
-        <div class="btn-body"><div class="btn-name">自己PR（強み育成型）</div><div class="btn-desc">印刷・手書き用の空欄版（Word）</div><div class="btn-date">作成 2026/11/14</div></div>
-      </button>
-      <button class="btn purple" onclick="showQrCard('https://github.com/tanukin0423/shukatsu-no-ki-system/raw/main/es-writing-5-shiboudouki.docx','ESライティングシート 志望動機','💜','心の声つき・空欄版｜3段で掘る｜企業・職種記入欄つき（Word）')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">💜</div>
-        <div class="btn-body"><div class="btn-name">志望動機</div><div class="btn-desc">印刷・手書き用の空欄版（Word）</div><div class="btn-date">作成 2026/11/14</div></div>
-      </button>
-      <button class="btn amber" onclick="showQrCard('https://github.com/tanukin0423/shukatsu-no-ki-system/raw/main/es-tsuyomi-mitsukekata.docx','強みの見つけ方シート（社会人基礎力）','🔎','自己PRの前に｜12の力に○→事例を書く（Word）')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🔎</div>
-        <div class="btn-body"><div class="btn-name">強みの見つけ方シート</div><div class="btn-desc">自己PRの前に｜社会人基礎力で見つける（Word）</div><div class="btn-date">作成 2026/11/14</div></div>
-      </button>
-    </div>
-
-    <div class="section-label">📋 ES作成シート（Word・汎用版）＜従来版＞ <span style="font-size:0.6rem;font-weight:700;color:var(--amber);background:var(--amber-pale);border:1px solid var(--amber);border-radius:4px;padding:1px 5px;margin-left:4px;letter-spacing:0.04em;">NEW</span></div>
-    <div class="sec-note">【従来版】STAR+WHY+F&amp;Cの型で書く汎用シート。「面接官の心の声」はありません。型をまず知りたい学生向け。</div>
-    <div class="grid">
-      <button class="btn teal" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/es-sheet1-gakugyo.html','ガクチカ（学業編）','🎓','STAR+WHY+F&amp;C｜ゼミ・研究・授業','https://github.com/tanukin0423/shukatsu-no-ki-system/raw/main/common_ES1_gakugyo.docx')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🎓</div>
-        <div class="btn-body"><div class="btn-name">ガクチカ（学業編）</div><div class="btn-desc">STAR+WHY+F&amp;C｜ゼミ・研究・授業</div></div>
-      </button>
-      <button class="btn coral" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/es-sheet2-gakugyo-igai.html','ガクチカ（学業以外編）','🎯','STAR+WHY+F&amp;C｜バイト・サークル・部活','https://github.com/tanukin0423/shukatsu-no-ki-system/raw/main/common_ES2_gakugyo_igai.docx')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🎯</div>
-        <div class="btn-body"><div class="btn-name">ガクチカ（学業以外編）</div><div class="btn-desc">STAR+WHY+F&amp;C｜バイト・サークル・部活</div></div>
-      </button>
-      <button class="btn amber" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/es-sheet3-jikopr.html','自己PR作成シート','🌟','STAR+WHY+C｜強みを言語化','https://github.com/tanukin0423/shukatsu-no-ki-system/raw/main/common_ES3_jikopr.docx')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">🌟</div>
-        <div class="btn-body"><div class="btn-name">自己PR作成シート</div><div class="btn-desc">STAR+WHY+C｜強みを言語化</div></div>
-      </button>
-      <button class="btn purple" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/es-sheet4-shibodoki.html','志望動機作成シート','💜','きっかけ・価値観・魅力・貢献の4要素','https://github.com/tanukin0423/shukatsu-no-ki-system/raw/main/common_ES4_shibodoki.docx')">
-        <span class="badge-new">NEW</span>
-        <div class="btn-icon">💜</div>
-        <div class="btn-body"><div class="btn-name">志望動機作成シート</div><div class="btn-desc">きっかけ・価値観・魅力・貢献の4要素</div></div>
-      </button>
-    </div>
 
     <div class="page1-footer">
       デスクトップに保存 → ダブルクリックで起動 🌳<br>
@@ -1137,18 +1008,6 @@ const flows = {
     ]
   },
 
-  kigyo_shiru: {
-    num: '特定の企業を調べる',
-    advice: {
-      text:'説明会は「聞きに行く」より「確かめに行く」ほうが残るものが多くなります。参加前に調べて質問を用意し、参加後にメモを整理して、自分の言葉でまとめ直してみましょう。AIの答えは出典URLを自分で開いて確かめることが大切です。',
-      doshi:'「説明会は、行っただけでは何も残りません。前に問いを持ち、後で言葉にした人が差をつけます。」'
-    },
-    choices: [
-      { id:'tool_kigyo_kenkyu_prompt', icon:'🏢', color:'ch-green', name:'説明会の前後 企業研究プロンプトメーカー', desc:'3年生向け｜前は調べて質問づくり、後はメモ整理' },
-      { id:'tool_intern_es_gen', icon:'🌱', color:'ch-teal', name:'企業研究＆ES対策プロンプトGEN', desc:'インターン・本選考・OB訪問まで幅広く' },
-    ]
-  },
-
   kigyo_erabu: {
     num: '企業選び',
     question: '🏢 企業選びで迷っている理由は？',
@@ -1181,6 +1040,7 @@ const flows = {
       doshi:'「直前に焦っても取り返せないのがSPIです。今日始めた人が、半年後に笑います。」'
     },
     choices: [
+      { id:'tool_hikki_drill', icon:'✏️', color:'ch-green', name:'筆記ドリル（アプリ版）NEW 2026-11-30', desc:'動画と同じ609問・やり直し・力試し・PDF問題集' },
       { id:'tool_drill_new', icon:'📝', color:'ch-green', name:'筆記試験対策ドリル 完全ガイド', desc:'6種別・150問以上・AI出題対応' },
       { id:'tool_drill_old', icon:'✏️', color:'ch-teal',  name:'筆記試験対策ドリル（旧版）',   desc:'固定問題＋AI自動出題' },
     ]
@@ -1502,6 +1362,7 @@ const flows = {
   tool_mentai15:   { isToolLink: true, url:'https://tanukin0423.github.io/mentai15days/', name:'15日間の面接練習サイト', icon:'📅', desc:'1日1問・15日間で面接の頻出質問を完全攻略。毎日声に出して練習しよう。' },
   tool_mentai_pdf: { isToolLink: true, url:'https://tanukin0423.github.io/claude-2603/mentai15sheet.pdf', name:'面接質問15選攻略ノート（PDF）', icon:'⬇️', desc:'面接頻出15問の攻略ノート。印刷して手元に置いて使おう。' },
   tool_webtest_guide: { isToolLink: true, url:'https://tanukin0423.github.io/shukatsu-6-test/webtest-guide.html', name:'Webテスト見分け方ガイド', icon:'🔍', desc:'URLでテスト種別を即判定。業界別傾向・受検前チェックリスト付き。' },
+  tool_hikki_drill: { isToolLink: true, url:'https://tanukin0423.github.io/hikki-drill/', name:'筆記ドリル（アプリ版）', icon:'✏️', desc:'【2026-11-30作成】筆記試験対策動画と同じ609問をスマホで解くアプリ。完全版との違い：動画と同じ問題／間違えた問題をスマホに保存してやり直し／本番の時間で解く力試し／表紙・目次・ページ番号つきのPDF問題集（7冊）を印刷できる。ホーム画面に追加して使う。' },
   tool_drill_new:  { isToolLink: true, url:'https://tanukin0423.github.io/shukatsu-6-test/', name:'筆記試験対策ドリル 完全ガイド', icon:'📝', desc:'SPI3・TG-WEB・玉手箱など6種別対応。固定問題＋AI自動出題（普通・難関）。' },
   tool_drill_old:  { isToolLink: true, url:'https://tanukin0423.github.io/shukatsu-test-drill/', name:'筆記試験対策ドリル（旧版）', icon:'✏️', desc:'固定問題＋AI自動出題の筆記対策ドリル。APIキーのみで無料利用可能。' },
   tool_gantt:      { isToolLink: true, url:'https://tanukin0423.github.io/semi-setsumeishiryou-2026/', name:'就活スケジュール全体図', icon:'🗓', desc:'3年4月→内定までの就活スケジュール全体図。今どこにいるか確認しよう。' },
@@ -1512,7 +1373,6 @@ const flows = {
   tool_manual_v3:  { isToolLink: true, url:'https://tanukin0423.github.io/meta-assessment/career-support-manual-vol3.html', name:'支援マニュアル Vol.3', icon:'📖', desc:'接し方・応酬話法・適性職種の拡充マニュアル。HTML版。' },
 
   // ★新ツール：企業研究＆ES対策プロンプトジェネレーター
-  tool_kigyo_kenkyu_prompt: { isToolLink: true, url:'https://tanukin0423.github.io/kigyo_kenkyu_app/', name:'説明会の前後 企業研究プロンプトメーカー', icon:'🏢', desc:'3年生向け。企業名と応募職種を入れると、いつものAIに貼るプロンプトができる。説明会の前は調べて質問づくり、説明会の後はメモの整理と志望動機の材料づくり。出典URL必須・不明は不明と書かせる設計。' },
   tool_intern_es_gen: { isToolLink: true, url:'https://tanukin0423.github.io/intern-es-generator/', name:'企業研究＆ES対策プロンプトジェネレーター', icon:'🌱', desc:'インターン事前準備・本選考ES・説明会・OB訪問　すべてに対応。企業名とコース名を入力→AIへのプロンプトを自動生成→Claude.aiへ貼付けするだけ！6段論法・文例テンプレ付き。3年生・4年生どちらも使える万能ツール。' },
 
   // ★新ツール：性格診断テスト
@@ -1808,7 +1668,10 @@ if ('serviceWorker' in navigator) {
       <div id="qrModalCode" style="width:160px;height:160px;"></div>
     </div>
     <div id="qrModalUrl" style="font-size:10px;color:#9CA3AF;margin-bottom:18px;word-break:break-all;"></div>
-    <div id="qrModalActions" style="display:flex;gap:8px;"></div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="openQrTool()" style="flex:1;padding:11px;background:#2C5F2D;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;">🔗 ツールを開く</button>
+      <button onclick="printQrCard()" style="flex:1;padding:11px;background:#fff;color:#2C5F2D;border:2px solid #2C5F2D;border-radius:10px;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;">🖨️ 印刷する</button>
+    </div>
     <div style="font-size:10px;color:#aaa;margin-top:10px;">🌳 就活の木｜多摩大学 キャリア支援課　北山 四郎</div>
   </div>
 </div>
@@ -1836,36 +1699,15 @@ if ('serviceWorker' in navigator) {
 
 <script>
 let currentQrUrl = '';
-let currentQrDownloadUrl = '';
 
-// downloadUrl を渡した場合は「画面表示／ダウンロード／印刷」の3ボタン、
-// 渡さない場合は従来通り「ツールを開く／印刷する」の2ボタンになる。
-function showQrCard(url, name, icon, desc, downloadUrl) {
+function showQrCard(url, name, icon, desc) {
   currentQrUrl = url;
-  currentQrDownloadUrl = downloadUrl || '';
   document.getElementById('qrModalIcon').textContent = icon;
   document.getElementById('qrModalName').textContent = name;
   document.getElementById('qrModalDesc').textContent = desc;
   document.getElementById('qrModalUrl').textContent = url;
 
-  // ボタン行を組み立て
-  const actions = document.getElementById('qrModalActions');
-  const btnBase = 'flex:1;padding:11px;border-radius:10px;font-size:13px;font-weight:700;font-family:\'Noto Sans JP\',sans-serif;cursor:pointer;';
-  const btnPrimary = btnBase + 'background:#2C5F2D;color:#fff;border:none;';
-  const btnOutline = btnBase + 'background:#fff;color:#2C5F2D;border:2px solid #2C5F2D;';
-
-  if (downloadUrl) {
-    actions.innerHTML =
-      '<button onclick="openQrTool()" style="' + btnPrimary + '">🖥️ 画面表示</button>' +
-      '<button onclick="openQrDownload()" style="' + btnOutline + '">⬇️ ダウンロード</button>' +
-      '<button onclick="printQrCard()" style="' + btnOutline + '">🖨️ 印刷</button>';
-  } else {
-    actions.innerHTML =
-      '<button onclick="openQrTool()" style="' + btnPrimary + '">🔗 ツールを開く</button>' +
-      '<button onclick="printQrCard()" style="' + btnOutline + '">🖨️ 印刷する</button>';
-  }
-
-  // QRコード生成（QR自体は「画面表示」側のURLを指す）
+  // QRコード生成
   const qrEl = document.getElementById('qrModalCode');
   qrEl.innerHTML = '';
   if(typeof QRCode !== 'undefined') {
@@ -1895,10 +1737,6 @@ function closeQrModal(e) {
 
 function openQrTool() {
   if(currentQrUrl) window.open(currentQrUrl, '_blank');
-}
-
-function openQrDownload() {
-  if(currentQrDownloadUrl) window.open(currentQrDownloadUrl, '_blank');
 }
 
 function printQrCard() {
