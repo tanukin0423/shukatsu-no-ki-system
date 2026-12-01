@@ -40,6 +40,11 @@ button.primary{background:var(--leaf);color:#fff;font-weight:700;padding:9px 18p
 button.primary:hover{background:var(--leaf);filter:brightness(1.1)}
 button.del{border-color:var(--line);color:var(--sub)}
 button.warn{border-color:var(--red);color:var(--red)}
+.modes{display:flex;gap:8px;margin-bottom:14px}
+.modes button{flex:1;padding:10px 8px;font-weight:700;line-height:1.3}
+.modes button small{display:block;font-weight:400;font-size:11.5px;color:var(--sub);margin-top:2px}
+.modes button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.modes button.on small{color:#e2eee6}
 .opts{display:grid;gap:8px}
 .check{display:flex;gap:8px;align-items:flex-start;font-weight:400}
 .check input{margin-top:6px;accent-color:var(--leaf)}
@@ -64,7 +69,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--code);b
       <p class="brand">就活の木｜面談用　Why・How・More better で添削し、「誰が書いても同じ」を直します</p>
     </div>
     <div class="stamps" aria-label="三つの観点と金太郎飴">
-      <span class="stamp">Why</span><span class="stamp">How</span><span class="stamp">More better</span><span class="stamp k">金太郎飴</span>
+      <span class="stamp">Why</span><span class="stamp">How</span><span class="stamp">More better</span><span class="stamp k">金太郎飴</span><span class="stamp" style="border-color:#185fa5;color:#185fa5;background:#e6f1fb">マルチに添削</span>
     </div>
   </header>
 
@@ -101,6 +106,10 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--code);b
       </div>
 
       <h2>添削の設定</h2>
+      <div class="modes" role="group" aria-label="添削のモード">
+        <button type="button" id="mQ" data-mode="q">急ぎ<small>赤字添削・修正ポイント・修正後（字数指定OK）</small></button>
+        <button type="button" id="mS" data-mode="s" class="on">じっくり<small>標準形すべて</small></button>
+      </div>
       <div class="opts">
         <div class="row" style="margin-bottom:4px">
           <div>
@@ -119,6 +128,13 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--code);b
               <option value="soft">やわらかい話し言葉</option>
             </select>
           </div>
+        </div>
+        <div class="row" style="margin-bottom:4px">
+          <div>
+            <label for="fixLen">修正後の字数 <span class="hint">（任意・空ならおまかせ）</span></label>
+            <input type="number" min="0" id="fixLen" placeholder="例：300">
+          </div>
+          <div></div>
         </div>
         <label class="check"><input type="checkbox" id="optK" checked> 金太郎飴チェックを入れる <span class="hint">（定型句／他の学生でも書ける文／固有さ）</span></label>
         <label class="check"><input type="checkbox" id="opt200" checked> 200字版を付ける</label>
@@ -154,6 +170,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--code);b
   const $ = s => document.querySelector(s);
   const itemsEl = $('#items');
   let items = [];
+  let mode = 's';
   const uid = () => Math.random().toString(36).slice(2,9);
   const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const countChars = s => s.replace(/\s/g,'').length;
@@ -201,12 +218,13 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--code);b
     const target = $('#target').value.trim();
     const np = $('#npoints').value;
     const polite = $('#tone').value === 'polite';
-    const K = $('#optK').checked, v200 = $('#opt200').checked, v400 = $('#opt400').checked, cross = $('#optCross').checked;
+    const Q = mode==='q';
+    const K = !Q && $('#optK').checked, v200 = $('#opt200').checked, v400 = $('#opt400').checked, fixLen = parseInt($('#fixLen').value,10), cross = $('#optCross').checked;
     const filled = items.filter(i=>i.body.trim());
     if(!filled.length) return '';
 
     const L = [];
-    L.push('# ES添削のお願い（Why・How・More better'+(K?'＋金太郎飴対策':'')+'）');
+    L.push('# ES添削のお願い（Why・How・More better'+(K?'＋金太郎飴対策':'')+(Q?'｜急ぎ版':'')+'）');
     L.push('');
     L.push('あなたは大学のキャリアカウンセラーです。下のESを、Why・How・More better の三つに着眼して添削してください。');
     if(K) L.push('あわせて、「誰が書いても同じになる文（金太郎飴）」を見つけ、その学生だけの内容に近づけてください。');
@@ -224,15 +242,15 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--code);b
       L.push('C. 固有さ：その学生だけの場面・数字・固有名詞・自分の言葉は、どこに残っているか（残すべき文を示す）');
       L.push('');
     }
-    L.push('## 出力（ESの項目ごとに、次の順で）');
+    L.push(Q ? '## 出力（急ぎ版：ESの項目ごとに、次の順で。短く、すぐ返す）' : '## 出力（ESの項目ごとに、次の順で）');
     L.push('各項目は「━━━━━━━━━━」の線で区切り、最初に【項目名】を書く。');
     let n = 1;
     L.push(`${n++}. 原文：そのまま載せる。`);
     L.push(`${n++}. 赤字添削：原文に直接、手を入れる。削る部分は ~~打消し線~~ にし、その直後に差し替え案を **青字・下線** で入れ、続けて【理由】を短く添える。打消し線の部分を飛ばして読むと、一続きの自然な文章になるようにする。赤字ごとに ①②③… の番号を付ける。`);
-    L.push(`${n++}. Why・How・More better：三つそれぞれについて、書けている点と足りない点を書く。More better には、必ず考え方（なぜそれが工夫になるのか）を添える。`);
+    if(!Q) L.push(`${n++}. Why・How・More better：三つそれぞれについて、書けている点と足りない点を書く。More better には、必ず考え方（なぜそれが工夫になるのか）を添える。`);
     if(K) L.push(`${n++}. 金太郎飴チェック：A・B・C の結果を書く。`);
     L.push(`${n++}. 修正ポイント（${np}つまで）：赤字の番号と一対一で対応させる。` + (cross ? '欄どうしの矛盾や、同じエピソードの同じ角度での使い回しがあれば、ここに書く。' : ''));
-    L.push(`${n++}. 修正後：赤字の差し替えを反映した文章。赤字添削の本文と、一字一句、一致させる。最後に（〇〇字・【　】を除く）と書く。`);
+    L.push(`${n++}. 修正後：赤字の差し替えを反映した文章。赤字添削の本文と、一字一句、一致させる。${fixLen ? `字数は${fixLen}字前後（±10%、【　】を除く）に収める。項目に字数制限がある場合は、制限を超えない。` : ''}最後に（〇〇字・【　】を除く）と書く。`);
     if(v200) L.push(`${n++}. 200字版：修正後を200字前後にまとめる。`);
     if(v400) L.push(`${n++}. 400字版：修正後を400字前後にまとめる。`);
     L.push('');
@@ -241,6 +259,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--code);b
     L.push('・学生が書いていない事実（理由、気持ち、場面、数字、結果）は創作しない。足りない所は【　】で空け、中に書く内容を短く示す（例：【提案を聞いたとき、やりたいと思った理由】）');
     L.push('・ガクチカなどの書き出しは、設問に呼応させる（例「私が学業で力を入れたことは〜です」）');
     L.push('・良い数字・固有名詞・目に浮かぶ描写・正直な表現は残す');
+    L.push('・急ぎの場合でも、定型句（「〜力を培いました」など）に置き換えて整えない。誰が書いても同じになる文にしない。その学生の言葉を残す');
     L.push('・固有名詞や出来事の説明を、あなたの知識で補足しない');
     L.push('・企業の求める人物像の言葉をESに持ち込んだり、寄せるためにエピソードを盛ったりしない');
     if(target) L.push(`・提出先（${target}）に内容が伝わるかも見る。ただし、人物像に寄せる書き換えはしない`);
@@ -283,6 +302,13 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--code);b
     if(el) el.focus();
   }));
   ['#name','#target'].forEach(s=>$(s).addEventListener('input',update));
+  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+    mode=b.dataset.mode;
+    $('#mQ').classList.toggle('on',mode==='q'); $('#mS').classList.toggle('on',mode==='s');
+    $('#optK').disabled=(mode==='q');
+    update();
+  }));
+  $('#fixLen').addEventListener('input',update);
   ['#npoints','#tone','#optK','#opt200','#opt400','#optCross'].forEach(s=>$(s).addEventListener('change',update));
 
   let tt;
