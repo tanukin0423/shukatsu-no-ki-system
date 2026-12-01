@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ES添削｜金太郎飴対策編｜就活の木</title>
+<style>
+:root{--bg:#f3faf0;--panel:#fff;--ink:#22302a;--sub:#5f6e66;--line:#d3ddd5;--leaf:#2d6b4a;--leaf-soft:#e2eee6;--red:#c0392b;--red-soft:#fbeae8;--code:#f7faf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.75}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 56px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:2px solid var(--leaf);margin-bottom:18px}
+h1{font-size:clamp(20px,3.2vw,28px);margin:0;line-height:1.3}
+.brand{color:var(--sub);font-size:13px;margin:4px 0 0}
+.stamps{display:flex;gap:8px;flex-wrap:wrap}
+.stamp{border:2px solid var(--red);color:var(--red);padding:3px 10px;border-radius:4px;font-weight:700;font-size:14px;background:var(--red-soft)}
+.stamp.k{border-color:#b7791f;color:#975a16;background:#fefcbf}
+.flow{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 18px;padding:0;list-style:none;color:var(--sub);font-size:14px}
+.flow b{color:var(--leaf)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.panel h2{font-size:16px;margin:0 0 12px;color:var(--leaf)}
+label{display:block;font-weight:500;font-size:14px;margin:0 0 4px}
+.hint{color:var(--sub);font-size:12.5px;font-weight:400}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+textarea{min-height:140px;resize:vertical;line-height:1.7}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.item{border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:8px;padding:12px;margin-bottom:12px;background:var(--code)}
+.item-head{display:grid;grid-template-columns:1fr 110px auto;gap:10px;align-items:end;margin-bottom:8px}
+@media(max-width:520px){.item-head{grid-template-columns:1fr 1fr}.item-head .del{grid-column:1/-1}}
+.count{text-align:right;color:var(--sub);font-size:12.5px}
+.count.over{color:var(--red);font-weight:700}
+.adds{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--leaf);background:#fff;color:var(--leaf);padding:6px 12px;font-size:14px}
+button:hover{background:var(--leaf-soft)}
+button.primary{background:var(--leaf);color:#fff;font-weight:700;padding:9px 18px}
+button.primary:hover{background:var(--leaf);filter:brightness(1.1)}
+button.del{border-color:var(--line);color:var(--sub)}
+button.warn{border-color:var(--red);color:var(--red)}
+.opts{display:grid;gap:8px}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.check input{margin-top:6px;accent-color:var(--leaf)}
+.alert{display:none;background:var(--red-soft);border:1px solid var(--red);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.alert.show{display:block}
+.alert b{color:var(--red)}
+.out{position:sticky;top:12px}
+.out-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.out-bar h2{margin:0}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px;font-family:inherit;font-size:13px;line-height:1.7;max-height:68vh;overflow:auto}
+.toast{color:var(--leaf);font-weight:700;font-size:14px;min-height:1.5em}
+.usage{margin:14px 0 0;padding-left:1.4em;color:var(--sub);font-size:13px}
+.empty{color:var(--sub)}
+.footer{text-align:center;color:var(--sub);font-size:12px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>ES添削｜金太郎飴対策編</h1>
+      <p class="brand">就活の木｜面談用　Why・How・More better で添削し、「誰が書いても同じ」を直します</p>
+    </div>
+    <div class="stamps" aria-label="三つの観点と金太郎飴">
+      <span class="stamp">Why</span><span class="stamp">How</span><span class="stamp">More better</span><span class="stamp k">金太郎飴</span>
+    </div>
+  </header>
+
+  <ol class="flow">
+    <li><b>1.</b> 学生のESを貼る</li>
+    <li><b>2.</b> プロンプトをコピー</li>
+    <li><b>3.</b> 普段使いのAI（Claudeなど）に貼る</li>
+  </ol>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="in-h">
+      <h2 id="in-h">ESの入力</h2>
+      <div id="alert" class="alert" role="alert"></div>
+
+      <div class="row">
+        <div>
+          <label for="name">学生の呼び方 <span class="hint">イニシャル推奨</span></label>
+          <input type="text" id="name" autocomplete="off" placeholder="例：A.">
+        </div>
+        <div>
+          <label for="target">提出先 <span class="hint">企業名・職種</span></label>
+          <input type="text" id="target" autocomplete="off" placeholder="例：〇〇株式会社・営業職">
+        </div>
+      </div>
+
+      <label>添削する項目</label>
+      <div id="items"></div>
+      <div class="adds">
+        <button type="button" data-add="学生時代に力を入れて取り組んだこと">＋ ガクチカ</button>
+        <button type="button" data-add="自己PR">＋ 自己PR</button>
+        <button type="button" data-add="志望動機">＋ 志望動機</button>
+        <button type="button" data-add="長所・短所">＋ 長所・短所</button>
+        <button type="button" data-add="">＋ その他</button>
+      </div>
+
+      <h2>添削の設定</h2>
+      <div class="opts">
+        <div class="row" style="margin-bottom:4px">
+          <div>
+            <label for="npoints">修正ポイントの数</label>
+            <select id="npoints">
+              <option value="2">2つまで</option>
+              <option value="3" selected>3つまで</option>
+              <option value="4">4つまで</option>
+              <option value="5">5つまで</option>
+            </select>
+          </div>
+          <div>
+            <label for="tone">口調</label>
+            <select id="tone">
+              <option value="polite" selected>丁寧語（です・ます）</option>
+              <option value="soft">やわらかい話し言葉</option>
+            </select>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="optK" checked> 金太郎飴チェックを入れる <span class="hint">（定型句／他の学生でも書ける文／固有さ）</span></label>
+        <label class="check"><input type="checkbox" id="opt200" checked> 200字版を付ける</label>
+        <label class="check"><input type="checkbox" id="opt400" checked> 400字版を付ける</label>
+        <label class="check"><input type="checkbox" id="optCross" checked> 欄どうしの矛盾・エピソードの重複も見る</label>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button type="button" id="mask" class="warn">個人情報を伏せ字にする</button>
+        <button type="button" id="reset" class="del">すべて消去</button>
+      </div>
+    </section>
+
+    <section class="panel out" aria-labelledby="out-h">
+      <div class="out-bar">
+        <h2 id="out-h">できあがったプロンプト</h2>
+        <button type="button" class="primary" id="copy">プロンプトをコピー</button>
+      </div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <pre id="prompt"></pre>
+      <ol class="usage">
+        <li>AIの新しいチャットを開き、コピーしたプロンプトを貼って送信します。</li>
+        <li>出力の【　】は、学生本人にしか書けないところです。面談で問いかけて埋めてもらいます。</li>
+        <li>赤字の差し替え案は、書き方の型です。学生の経験に置き換えて使います。</li>
+      </ol>
+    </section>
+  </div>
+  <div class="footer">🌳 就活の木｜多摩大学 キャリア支援課　北山 四郎　／　作成 2026/12/01</div>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const itemsEl = $('#items');
+  let items = [];
+  const uid = () => Math.random().toString(36).slice(2,9);
+  const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const countChars = s => s.replace(/\s/g,'').length;
+
+  function renderItems(){
+    itemsEl.innerHTML = '';
+    if(!items.length) itemsEl.innerHTML = '<p class="empty">下のボタンで、添削する項目を追加してください。</p>';
+    items.forEach((it,i)=>{
+      const d = document.createElement('div');
+      d.className = 'item';
+      d.innerHTML = `
+        <div class="item-head">
+          <div><label for="t-${it.id}">項目名</label><input type="text" id="t-${it.id}" value="${esc(it.title)}" placeholder="例：自己PR"></div>
+          <div><label for="l-${it.id}">字数制限</label><input type="number" min="0" id="l-${it.id}" value="${esc(it.limit)}" placeholder="なし"></div>
+          <button type="button" class="del" aria-label="${i+1}番目の項目を削除">削除</button>
+        </div>
+        <label for="b-${it.id}">本文</label>
+        <textarea id="b-${it.id}" placeholder="学生が書いたESの本文を、そのまま貼ってください">${esc(it.body)}</textarea>
+        <div class="count" id="c-${it.id}"></div>`;
+      itemsEl.appendChild(d);
+      d.querySelector('#t-'+it.id).addEventListener('input',e=>{it.title=e.target.value;update();});
+      d.querySelector('#l-'+it.id).addEventListener('input',e=>{it.limit=e.target.value;update();});
+      d.querySelector('#b-'+it.id).addEventListener('input',e=>{it.body=e.target.value;update();});
+      d.querySelector('.del').addEventListener('click',()=>{items=items.filter(x=>x.id!==it.id);renderItems();update();});
+    });
+  }
+
+  const PII = [
+    {re:/[\w.+-]+@[\w-]+\.[\w.-]+/g, name:'メールアドレス', rep:'［メール］'},
+    {re:/0\d{1,4}[-‐－ー\s]?\d{1,4}[-‐－ー\s]?\d{3,4}/g, name:'電話番号', rep:'［電話］'},
+    {re:/〒?\s?\d{3}[-‐－ー]\d{4}/g, name:'郵便番号', rep:'［郵便番号］'}
+  ];
+  function checkPII(){
+    const all = [$('#name').value,$('#target').value,...items.map(i=>i.body+' '+i.title)].join('\n');
+    const found = PII.filter(p=>{p.re.lastIndex=0;return p.re.test(all);}).map(p=>p.name);
+    const a = $('#alert');
+    if(found.length){
+      a.innerHTML = `<b>個人情報が含まれているようです：</b>${found.join('・')}。<br>「個人情報を伏せ字にする」を押すか、手で消してからコピーしてください。学生の名前はイニシャルにしてください。`;
+      a.classList.add('show');
+    } else { a.classList.remove('show'); a.innerHTML=''; }
+  }
+
+  function buildPrompt(){
+    const name = $('#name').value.trim() || 'A.';
+    const target = $('#target').value.trim();
+    const np = $('#npoints').value;
+    const polite = $('#tone').value === 'polite';
+    const K = $('#optK').checked, v200 = $('#opt200').checked, v400 = $('#opt400').checked, cross = $('#optCross').checked;
+    const filled = items.filter(i=>i.body.trim());
+    if(!filled.length) return '';
+
+    const L = [];
+    L.push('# ES添削のお願い（Why・How・More better'+(K?'＋金太郎飴対策':'')+'）');
+    L.push('');
+    L.push('あなたは大学のキャリアカウンセラーです。下のESを、Why・How・More better の三つに着眼して添削してください。');
+    if(K) L.push('あわせて、「誰が書いても同じになる文（金太郎飴）」を見つけ、その学生だけの内容に近づけてください。');
+    L.push('');
+    L.push('## 三つの観点（必須）');
+    L.push('・Why：なぜ取り組んだのか、なぜそう思ったのか');
+    L.push('・How：実際に自分が何をしたのか（場面が見えるか）');
+    L.push('・More better：よりよくするために、どんな工夫を重ねたのか');
+    L.push('');
+    if(K){
+      L.push('## 金太郎飴チェック（必須）');
+      L.push('次の三つを、項目ごとに点検する。');
+      L.push('A. 定型句：「〜力を培いました」「指示を待たず、自ら考えて行動します」「貴社に貢献したい」など、決まり文句で書いていないか');
+      L.push('B. 他の学生でも書ける文：名前を入れ替えても、そのまま通る文はどれか（文を引用して示す）');
+      L.push('C. 固有さ：その学生だけの場面・数字・固有名詞・自分の言葉は、どこに残っているか（残すべき文を示す）');
+      L.push('');
+    }
+    L.push('## 出力（ESの項目ごとに、次の順で）');
+    L.push('各項目は「━━━━━━━━━━」の線で区切り、最初に【項目名】を書く。');
+    let n = 1;
+    L.push(`${n++}. 原文：そのまま載せる。`);
+    L.push(`${n++}. 赤字添削：原文に直接、手を入れる。削る部分は ~~打消し線~~ にし、その直後に差し替え案を **青字・下線** で入れ、続けて【理由】を短く添える。打消し線の部分を飛ばして読むと、一続きの自然な文章になるようにする。赤字ごとに ①②③… の番号を付ける。`);
+    L.push(`${n++}. Why・How・More better：三つそれぞれについて、書けている点と足りない点を書く。More better には、必ず考え方（なぜそれが工夫になるのか）を添える。`);
+    if(K) L.push(`${n++}. 金太郎飴チェック：A・B・C の結果を書く。`);
+    L.push(`${n++}. 修正ポイント（${np}つまで）：赤字の番号と一対一で対応させる。` + (cross ? '欄どうしの矛盾や、同じエピソードの同じ角度での使い回しがあれば、ここに書く。' : ''));
+    L.push(`${n++}. 修正後：赤字の差し替えを反映した文章。赤字添削の本文と、一字一句、一致させる。最後に（〇〇字・【　】を除く）と書く。`);
+    if(v200) L.push(`${n++}. 200字版：修正後を200字前後にまとめる。`);
+    if(v400) L.push(`${n++}. 400字版：修正後を400字前後にまとめる。`);
+    L.push('');
+    L.push('## 守ること');
+    L.push('・原文の言葉・数字・固有名詞・言い回しをできるだけ残す。直すのは、順序、文の区切り、重複、主語と述語のねじれ、定型句だけにする');
+    L.push('・学生が書いていない事実（理由、気持ち、場面、数字、結果）は創作しない。足りない所は【　】で空け、中に書く内容を短く示す（例：【提案を聞いたとき、やりたいと思った理由】）');
+    L.push('・ガクチカなどの書き出しは、設問に呼応させる（例「私が学業で力を入れたことは〜です」）');
+    L.push('・良い数字・固有名詞・目に浮かぶ描写・正直な表現は残す');
+    L.push('・固有名詞や出来事の説明を、あなたの知識で補足しない');
+    L.push('・企業の求める人物像の言葉をESに持ち込んだり、寄せるためにエピソードを盛ったりしない');
+    if(target) L.push(`・提出先（${target}）に内容が伝わるかも見る。ただし、人物像に寄せる書き換えはしない`);
+    L.push('・色分けして表示できる環境（HTML表示など）なら、赤字は赤、差し替え案は青の下線、原文は灰色で表示する。できなければ、記号（~~ ~~、【理由】）のまま平文で出力する');
+    L.push(polite ? `・口調は丁寧語（です・ます）。学生は「${name}さん」と呼ぶ` : `・口調は、面談で話しかけるようなやわらかい話し言葉。学生は「${name}さん」と呼ぶ`);
+    L.push('・住所・電話番号・メールアドレスなど個人情報は出力しない。名前はイニシャルのまま扱い、実名を推測しない');
+    L.push('・前置きや全体の講評は書かず、すぐに最初の項目から始める');
+    L.push('');
+    L.push('# 添削するES');
+    L.push(`【学生の呼び方】${name}`);
+    L.push(`【提出先】${target || '（指定なし）'}`);
+    L.push('');
+    filled.forEach(it=>{
+      L.push(`■${it.title.trim() || '（項目名なし）'}（字数制限：${it.limit ? it.limit+'字' : 'なし'}）`);
+      L.push(it.body.trim());
+      L.push('');
+    });
+    return L.join('\n').trim();
+  }
+
+  function update(){
+    items.forEach(it=>{
+      const c = document.getElementById('c-'+it.id);
+      if(!c) return;
+      const k = countChars(it.body), lim = parseInt(it.limit,10);
+      c.textContent = lim ? `${k} / ${lim}字` : `${k}字`;
+      c.classList.toggle('over', !!lim && k>lim);
+    });
+    checkPII();
+    const p = buildPrompt();
+    $('#prompt').textContent = p || '左の欄にESの本文を入れると、ここにプロンプトができあがります。';
+    $('#prompt').classList.toggle('empty', !p);
+  }
+
+  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{
+    items.push({id:uid(),title:b.dataset.add,limit:'',body:''});
+    renderItems(); update();
+    const last = items[items.length-1];
+    const el = document.getElementById(last.title ? 'b-'+last.id : 't-'+last.id);
+    if(el) el.focus();
+  }));
+  ['#name','#target'].forEach(s=>$(s).addEventListener('input',update));
+  ['#npoints','#tone','#optK','#opt200','#opt400','#optCross'].forEach(s=>$(s).addEventListener('change',update));
+
+  let tt;
+  function toast(msg){const t=$('#toast');t.textContent=msg;clearTimeout(tt);tt=setTimeout(()=>t.textContent='',4000);}
+
+  $('#mask').addEventListener('click',()=>{
+    const fix = s=>{PII.forEach(p=>{p.re.lastIndex=0;s=s.replace(p.re,p.rep);});return s;};
+    items.forEach(it=>{it.body=fix(it.body);it.title=fix(it.title);});
+    renderItems(); update();
+    toast('伏せ字にしました。名前はイニシャルになっているか、目で確かめてください。');
+  });
+  $('#reset').addEventListener('click',()=>{
+    if(!confirm('入力した内容をすべて消去します。よろしいですか？')) return;
+    items=[]; $('#name').value=''; $('#target').value='';
+    renderItems(); update();
+  });
+  $('#copy').addEventListener('click',async()=>{
+    const p = buildPrompt();
+    if(!p){toast('先に、ESの本文を入れてください。');return;}
+    if($('#alert').classList.contains('show') && !confirm('個人情報が含まれている可能性があります。このままコピーしますか？')) return;
+    try{await navigator.clipboard.writeText(p);toast('コピーしました。AIのチャットに貼って送信してください。');}
+    catch(e){
+      const r=document.createRange();r.selectNodeContents($('#prompt'));
+      const s=getSelection();s.removeAllRanges();s.addRange(r);
+      toast('プロンプトを選択しました。Ctrl+C（⌘+C）でコピーしてください。');
+    }
+  });
+
+  renderItems(); update();
+})();
+</script>
+</body>
+</html>
