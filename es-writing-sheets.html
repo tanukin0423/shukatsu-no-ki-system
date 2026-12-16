@@ -4,7 +4,7 @@
 .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;padding:10px 14px}
 .bar h1{font-size:1rem;margin:0 0 8px}.bar h1 small{font-weight:400;color:#777;font-size:.7rem;margin-left:8px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}.tab{border:2px solid;border-radius:8px;padding:6px 10px;font-size:.8rem;background:#fff;cursor:pointer;font-family:inherit}
-.t-blue{border-color:var(--blue);color:var(--blue)}.t-green{border-color:var(--green);color:var(--green)}.t-purple{border-color:var(--purple);color:var(--purple)}
+.t-gray{border-color:#555;color:#555}.tab.on.t-gray{background:#555;color:#fff}.t-blue{border-color:var(--blue);color:var(--blue)}.t-green{border-color:var(--green);color:var(--green)}.t-purple{border-color:var(--purple);color:var(--purple)}
 .tab.on.t-blue{background:var(--blue);color:#fff}.tab.on.t-green{background:var(--green);color:#fff}.tab.on.t-purple{background:var(--purple);color:#fff}
 .acts{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}.acts button{border:0;border-radius:8px;padding:8px 14px;font-size:.85rem;cursor:pointer;font-family:inherit;background:#444;color:#fff}.acts .alt{background:#fff;color:#444;border:2px solid #444}
 .wrap{max-width:210mm;margin:14px auto}
@@ -30,6 +30,20 @@ td.v{width:46mm;background:#f6f6f6;color:#555;font-size:.72rem;font-style:italic
 .grid{display:grid;grid-template-columns:repeat(20,1fr);width:150mm;border-top:1px solid var(--c);border-left:1px solid var(--c)}.grid i{aspect-ratio:1;border-right:1px solid var(--c);border-bottom:1px solid var(--c)}.grid i:nth-child(20n){border-right-width:1px}
 .grid i:nth-child(n+201):nth-child(-n+220){border-top:1.5px solid var(--c)}
 .cnt{text-align:right;width:150mm;font-size:.78rem;margin-top:3px}.foot{margin-top:6mm;text-align:center;font-size:.7rem;color:#555;line-height:1.7}
+.cv{min-height:270mm;display:flex;flex-direction:column;justify-content:space-between}.cv>div,.cv>h1,.cv>table{margin-left:0}
+.cv-top{font-size:.8rem;color:#666;letter-spacing:.15em}.cv h1{font-size:2.6rem;margin:6px 0 0;color:#2C5F2D;border-bottom:4px solid #2C5F2D;padding-bottom:6px}
+.cv-sub{font-size:1.3rem;font-weight:700;margin-top:6px}.cv-sub2{font-size:.95rem;color:#555;margin-top:2px}
+.cv-who{display:flex;gap:12px;margin-top:10px;font-size:.85rem}.cv-who span{flex:1;border-bottom:1px solid #888;padding-bottom:3px}
+.cv-h{font-weight:700;font-size:.95rem;margin:12px 0 5px;border-left:6px solid #2C5F2D;padding-left:8px}
+.cv-cols{display:flex;align-items:stretch;gap:6px}.cv-ar{align-self:center;font-weight:700;color:#888}
+.cv-col{flex:1;border:2px solid;border-radius:8px;overflow:hidden;font-size:.68rem}.cv-col.blue{border-color:var(--blue)}.cv-col.green{border-color:var(--green)}.cv-col.purple{border-color:var(--purple)}
+.cv-cat{color:#fff;font-weight:700;text-align:center;padding:4px;font-size:.9rem}.blue .cv-cat{background:var(--blue)}.green .cv-cat{background:var(--green)}.purple .cv-cat{background:var(--purple)}
+.cv-it{padding:5px 7px;border-top:1px solid #ddd;line-height:1.45}.cv-it b{display:block;font-size:.78rem}.blue b{color:var(--blue)}.green b{color:var(--green)}.purple b{color:var(--purple)}.cv-gap{min-height:3.2em}
+.cv-pick{font-size:.7rem;color:#555;margin-top:5px}
+.cv-flow{display:flex;gap:4px;align-items:stretch}.cv-flow div{flex:1;background:#f1f1ec;border-radius:6px;padding:6px 8px;font-size:.74rem;font-weight:700}.cv-flow b{display:inline-block;background:#2C5F2D;color:#fff;border-radius:50%;width:1.4em;height:1.4em;text-align:center;line-height:1.4em;margin-right:5px}.cv-flow small{display:block;font-weight:400;font-size:.62rem;color:#555}.cv-flow em{align-self:center;color:#2C5F2D;font-style:normal;font-weight:700}
+.cv-key{margin-top:6px;border:1.5px solid #d6b800;background:#fffbe0;border-radius:6px;padding:5px 10px;font-size:.72rem;line-height:1.5}.cv-y{background:var(--key);border:1px solid #d6b800;border-radius:4px;padding:0 5px;font-weight:700}
+.cv-chk{width:100%;border-collapse:separate;border-spacing:5px 0;font-size:.74rem}.cv-chk td{text-align:center;border:2px solid;border-radius:6px;padding:8px 2px;font-weight:700}.c-b{border-color:var(--blue)!important;color:var(--blue)}.c-g{border-color:var(--green)!important;color:var(--green)}.c-p{border-color:var(--purple)!important;color:var(--purple)}
+.cv-foot{text-align:center;font-size:.74rem;color:#555;line-height:1.8;margin-top:12px}.cv-date{text-align:right;font-size:.6rem;color:#999}
 .made{text-align:center;font-size:.6rem;color:#999;margin:8px}
 @media print{
 @page{size:A4 portrait;margin:8mm}
@@ -39,9 +53,31 @@ tr{break-inside:avoid}thead{display:table-header-group}.memo,.foot{break-inside:
 }
 </style></head><body>
 <div class="bar"><h1>ES作成シート（面接官の心の声つき）<small>2026-12-16作成｜印刷用｜12/16 着眼点・文例つきに改訂</small></h1>
-<div class="tabs"><button class="tab t-blue" data-i="0">ガクチカ【学業】</button><button class="tab t-blue" data-i="1">ガクチカ【学業以外】</button><button class="tab t-green" data-i="2">自己PR【強み発揮型】</button><button class="tab t-green" data-i="3">自己PR【強み育成型】</button><button class="tab t-purple" data-i="4">志望動機</button></div>
-<div class="acts"><button id="p1">🖨 いま表示中の1種類を印刷</button><button id="p5" class="alt">🖨 5種類まとめて印刷</button></div></div>
-<div class="wrap"><section class="sheet th-blue" data-i="0">
+<div class="tabs"><button class="tab t-gray" data-i="0">表紙</button><button class="tab t-blue" data-i="1">ガクチカ【学業】</button><button class="tab t-blue" data-i="2">ガクチカ【学業以外】</button><button class="tab t-green" data-i="3">自己PR【強み発揮型】</button><button class="tab t-green" data-i="4">自己PR【強み育成型】</button><button class="tab t-purple" data-i="5">志望動機</button></div>
+<div class="acts"><button id="p1">🖨 いま表示中の1種類を印刷</button><button id="p5" class="alt">🖨 全体版を印刷（表紙＋5種類）</button></div></div>
+<div class="wrap"><section class="sheet cover"><div class="cv">
+<div class="cv-top">就活の木｜ES作成シート</div>
+<h1>ES作成シート</h1>
+<div class="cv-sub">面接官の心の声つき</div>
+<div class="cv-sub2">ガクチカ ・ 自己PR ・ 志望動機　5枚セット</div>
+<div class="cv-who"><span>氏名</span><span>学籍番号</span><span>記入開始日</span></div>
+<div class="cv-h">どのシートを使う？</div>
+<div class="cv-cols">
+<div class="cv-col blue"><div class="cv-cat">ガクチカ</div><div class="cv-it"><b>学業</b>ゼミ・研究・授業で力を入れたことがある</div><div class="cv-it"><b>学業以外</b>アルバイト・サークル・ボランティアなど</div></div>
+<div class="cv-ar">＋</div>
+<div class="cv-col green"><div class="cv-cat">自己PR</div><div class="cv-it"><b>強み発揮型</b>強みを発揮した場面がはっきり思い浮かぶ</div><div class="cv-it"><b>強み育成型</b>時間をかけてコツコツ育ててきた強みがある</div></div>
+<div class="cv-ar">＋</div>
+<div class="cv-col purple"><div class="cv-cat">志望動機</div><div class="cv-it"><b>1枚</b>企業研究・職種研究をしてから書く</div><div class="cv-it cv-gap"></div></div>
+</div>
+<div class="cv-pick">迷ったら、いちばん書きやすそうな方から。両方書いてみて、あとで選んでもかまいません。</div>
+<div class="cv-h">進め方</div>
+<div class="cv-flow"><div><b>1</b>シートを選ぶ</div><em>›</em><div><b>2</b>左の欄を自分の言葉で書く<small>空欄にしない</small></div><em>›</em><div><b>3</b>右の“心の声”に答える<small>面接官が次に聞きたいこと</small></div><em>›</em><div><b>4</b>面接で話す<small>答えはESの中にある</small></div></div>
+<div class="cv-key"><span class="cv-y">黄色の番号欄</span>（Why・How・More &amp; Better）は、空欄にしないでください。あなた自身の経験を書くことが、他の人と同じ文章（金太郎あめ）にならない道です。</div>
+<div class="cv-h">書き進めるチェック</div>
+<table class="cv-chk"><tr><td class="c-b">□ ガクチカ【学業】</td><td class="c-b">□ ガクチカ【学業以外】</td><td class="c-g">□ 自己PR【強み発揮型】</td><td class="c-g">□ 自己PR【強み育成型】</td><td class="c-p">□ 志望動機</td></tr></table>
+<div class="cv-foot">「仕事を通して必要とされる生き方を、自分の手で作り上げていくこと」——それが、就職の本質です。<br>君は、一人じゃない。いつでも、キャリア支援課の扉は開いているよ。</div>
+<div class="cv-date">2026-12-16作成　就活の木</div>
+</div></section><section class="sheet th-blue" data-i="1">
 <div class="p1">
 <div class="hd"><div class="brand">就活の木｜ES作成シート（面接官の心の声つき）</div><h2>ガクチカ【学業】</h2><div class="sub">学生時代に学業（ゼミ・研究・学習）で力を入れたこと</div></div>
 <div class="who"><span>氏名</span><span>学籍番号</span><span>記入日</span></div>
@@ -52,7 +88,7 @@ tr{break-inside:avoid}thead{display:table-header-group}.memo,.foot{break-inside:
 <div class="p2">
 <div class="memo"><b>この経験を、仕事でどう活かすか　別枠メモ</b><p>400字には入れません。企業・職種の研究が済んでから、その会社に合わせて書きます。志望動機や面接で、この経験から話をつなげるときの材料になります。</p><div class="line">志望する企業・職種：<span></span></div><div class="lines"><i></i><i></i><i></i></div></div>
 <div class="foot">「仕事を通して必要とされる生き方を、自分の手で作り上げていくこと」——それが、就職の本質です。<br>君は、一人じゃない。いつでも、キャリア支援課の扉は開いているよ。</div>
-</div></section><section class="sheet th-blue" data-i="1">
+</div></section><section class="sheet th-blue" data-i="2">
 <div class="p1">
 <div class="hd"><div class="brand">就活の木｜ES作成シート（面接官の心の声つき）</div><h2>ガクチカ【学業以外】</h2><div class="sub">学生時代に学業以外で力を入れたこと</div></div>
 <div class="who"><span>氏名</span><span>学籍番号</span><span>記入日</span></div>
@@ -63,7 +99,7 @@ tr{break-inside:avoid}thead{display:table-header-group}.memo,.foot{break-inside:
 <div class="p2">
 <div class="memo"><b>この経験を、仕事でどう活かすか　別枠メモ</b><p>400字には入れません。企業・職種の研究が済んでから、その会社に合わせて書きます。志望動機や面接で、この経験から話をつなげるときの材料になります。</p><div class="line">志望する企業・職種：<span></span></div><div class="lines"><i></i><i></i><i></i></div></div>
 <div class="foot">「仕事を通して必要とされる生き方を、自分の手で作り上げていくこと」——それが、就職の本質です。<br>君は、一人じゃない。いつでも、キャリア支援課の扉は開いているよ。</div>
-</div></section><section class="sheet th-green" data-i="2">
+</div></section><section class="sheet th-green" data-i="3">
 <div class="p1">
 <div class="hd"><div class="brand">就活の木｜ES作成シート（面接官の心の声つき）</div><h2>自己PR【強み発揮型】</h2><div class="sub">自己PR（強みを発揮したエピソード）</div></div>
 <div class="who"><span>氏名</span><span>学籍番号</span><span>記入日</span></div>
@@ -74,7 +110,7 @@ tr{break-inside:avoid}thead{display:table-header-group}.memo,.foot{break-inside:
 <div class="p2">
 <div class="memo"><b>この経験を、仕事でどう活かすか　別枠メモ</b><p>400字には入れません。企業・職種の研究が済んでから、その会社に合わせて書きます。志望動機や面接で、この経験から話をつなげるときの材料になります。</p><div class="line">志望する企業・職種：<span></span></div><div class="lines"><i></i><i></i><i></i></div></div>
 <div class="foot">「仕事を通して必要とされる生き方を、自分の手で作り上げていくこと」——それが、就職の本質です。<br>君は、一人じゃない。いつでも、キャリア支援課の扉は開いているよ。</div>
-</div></section><section class="sheet th-green" data-i="3">
+</div></section><section class="sheet th-green" data-i="4">
 <div class="p1">
 <div class="hd"><div class="brand">就活の木｜ES作成シート（面接官の心の声つき）</div><h2>自己PR【強み育成型】</h2><div class="sub">自己PR（時間をかけて強みを育ててきた歩み）</div></div>
 <div class="who"><span>氏名</span><span>学籍番号</span><span>記入日</span></div>
@@ -85,7 +121,7 @@ tr{break-inside:avoid}thead{display:table-header-group}.memo,.foot{break-inside:
 <div class="p2">
 <div class="memo"><b>この経験を、仕事でどう活かすか　別枠メモ</b><p>400字には入れません。企業・職種の研究が済んでから、その会社に合わせて書きます。志望動機や面接で、この経験から話をつなげるときの材料になります。</p><div class="line">志望する企業・職種：<span></span></div><div class="lines"><i></i><i></i><i></i></div></div>
 <div class="foot">「仕事を通して必要とされる生き方を、自分の手で作り上げていくこと」——それが、就職の本質です。<br>君は、一人じゃない。いつでも、キャリア支援課の扉は開いているよ。</div>
-</div></section><section class="sheet th-purple" data-i="4">
+</div></section><section class="sheet th-purple" data-i="5">
 <div class="p1">
 <div class="hd"><div class="brand">就活の木｜ES作成シート（面接官の心の声つき）</div><h2>志望動機</h2><div class="sub">志望動機（必須：企業研究・職種研究をしてから書きましょう）</div></div>
 <div class="who"><span>氏名</span><span>学籍番号</span><span>記入日</span></div>
@@ -101,7 +137,7 @@ tr{break-inside:avoid}thead{display:table-header-group}.memo,.foot{break-inside:
 <script>
 const T=[...document.querySelectorAll('.tab')],S=[...document.querySelectorAll('.sheet')];
 function show(i){T.forEach((t,j)=>t.classList.toggle('on',i==j));S.forEach((s,j)=>s.classList.toggle('on',i==j))}
-T.forEach((t,i)=>t.onclick=()=>show(i));show(0);
+T.forEach((t,i)=>t.onclick=()=>show(i));show(1);
 function pr(all){const cur=T.findIndex(t=>t.classList.contains('on'));S.forEach((s,j)=>s.classList.toggle('pr',all||j==cur));window.print()}
 window.onafterprint=()=>S.forEach(s=>s.classList.remove('pr'));
 document.getElementById('p1').onclick=()=>pr(false);document.getElementById('p5').onclick=()=>pr(true);
