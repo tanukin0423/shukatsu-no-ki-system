@@ -577,6 +577,11 @@ body{
         <div class="btn-icon">✏️</div>
         <div class="btn-body"><div class="btn-name">筆記ドリル</div><div class="btn-desc">609問・PDF印刷つき</div><div class="btn-desc" style="font-size:0.58rem;opacity:.75">11/30作成｜動画と同じ問題</div></div>
       </button>
+      <button class="btn teal" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/gd-taisaku.html','GD対策（動画・スライド）','👥','動画8本・スライド8枚・QR印刷つき')">
+        <span class="badge-new">NEW</span>
+        <div class="btn-icon">👥</div>
+        <div class="btn-body"><div class="btn-name">GD対策</div><div class="btn-desc">動画8本・スライド8枚・QR印刷</div><div class="btn-desc" style="font-size:0.58rem;opacity:.75">12/16作成｜動画を見る／PDFをダウンロード</div></div>
+      </button>
       <button class="btn blue" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-6-test/','筆記対策ドリル 完全版','📝','SPI3・TG-WEB・玉手箱等 6種別')">
         
         <div class="btn-icon">📝</div>
@@ -977,6 +982,7 @@ const flows = {
       { id:'men_jiko',   icon:'🙋', color:'ch-green', name:'自己紹介・自己PRが苦手',     desc:'最初の1分が決め手' },
       { id:'men_gyaku',  icon:'🙋', color:'ch-teal',  name:'逆質問が思いつかない',       desc:'何を聞けばいい？' },
       { id:'men_mogi',   icon:'🎬', color:'ch-coral', name:'模擬面接をしてほしい',       desc:'キャリア支援課で練習' },
+      { id:'tool_gd_taisaku', icon:'👥', color:'ch-teal', name:'グループディスカッション対策 NEW 2026-12-16', desc:'動画8本・スライド8枚・QR印刷' },
     ]
   },
 
@@ -1432,6 +1438,7 @@ const flows = {
   tool_mentai15:   { isToolLink: true, url:'https://tanukin0423.github.io/mentai15days/', name:'15日間の面接練習サイト', icon:'📅', desc:'1日1問・15日間で面接の頻出質問を完全攻略。毎日声に出して練習しよう。' },
   tool_mentai_pdf: { isToolLink: true, url:'https://tanukin0423.github.io/claude-2603/mentai15sheet.pdf', name:'面接質問15選攻略ノート（PDF）', icon:'⬇️', desc:'面接頻出15問の攻略ノート。印刷して手元に置いて使おう。' },
   tool_webtest_guide: { isToolLink: true, url:'https://tanukin0423.github.io/shukatsu-6-test/webtest-guide.html', name:'Webテスト見分け方ガイド', icon:'🔍', desc:'URLでテスト種別を即判定。業界別傾向・受検前チェックリスト付き。' },
+  tool_gd_taisaku: { isToolLink: true, url:'https://tanukin0423.github.io/shukatsu-no-ki-system/gd-taisaku.html', name:'GD対策（動画・スライド）', icon:'👥', desc:'【2026-12-16作成】グループディスカッション対策の動画8本・スライド8枚。総集編・基本編・応用編と、課題解決型・選択ディベート型・抽象テーマ型・企画立案型・論理思考系（第一〜五回）。動画はその場で再生、スライドはPDFをダウンロード。全体のQR、単元別のQR、一覧の印刷ができる。' },
   tool_hikki_drill: { isToolLink: true, url:'https://tanukin0423.github.io/hikki-drill/', name:'筆記ドリル（アプリ版）', icon:'✏️', desc:'【2026-11-30作成】筆記試験対策動画と同じ609問をスマホで解くアプリ。完全版との違い：動画と同じ問題／間違えた問題をスマホに保存してやり直し／本番の時間で解く力試し／表紙・目次・ページ番号つきのPDF問題集（7冊）を印刷できる。ホーム画面に追加して使う。' },
   tool_drill_new:  { isToolLink: true, url:'https://tanukin0423.github.io/shukatsu-6-test/', name:'筆記試験対策ドリル 完全ガイド', icon:'📝', desc:'SPI3・TG-WEB・玉手箱など6種別対応。固定問題＋AI自動出題（普通・難関）。' },
   tool_drill_old:  { isToolLink: true, url:'https://tanukin0423.github.io/shukatsu-test-drill/', name:'筆記試験対策ドリル（旧版）', icon:'✏️', desc:'固定問題＋AI自動出題の筆記対策ドリル。APIキーのみで無料利用可能。' },
