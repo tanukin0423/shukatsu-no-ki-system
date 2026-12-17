@@ -660,6 +660,11 @@ body{
         <div class="btn-icon">🖊️</div>
         <div class="btn-body"><div class="btn-name">ES添削モード（先生用・非公開）</div><div class="btn-desc">聞き取りながら入力→その場で添削プロンプトをコピー</div><div class="btn-desc" style="font-size:0.58rem;opacity:.75">12/16作成｜隣の「ES作成シート」との違い：学生に渡す紙ではなく、先生が面談中に画面入力する用｜「次に聞く質問」を出すモードつき｜学生には非公開URL</div></div>
       </button>
+      <button class="btn teal" onclick="showQrCard('https://tanukin0423.github.io/shukatsu-no-ki-system/es-tensaku-why.html','ES添削 新Why版（どのAIでも）','🌱','Whyに「例（選択肢）」と「面談での一言」つき｜API不要｜ChatGPT・Claude・Gemini対応')">
+        <span class="badge-new">NEW</span>
+        <div class="btn-icon">🌱</div>
+        <div class="btn-body"><div class="btn-name">ES添削 新Why版（どのAIでも）</div><div class="btn-desc">原文を入れて、添削プロンプトをコピー｜API不要</div><div class="btn-desc" style="font-size:0.58rem;opacity:.75">12/17作成｜金太郎飴対策編との違い：Whyを「問い＋例（選択肢）＋面談での一言」にして、学生が動機を思い出せるようにした｜赤字・修正後・200字／400字の形はそのまま</div></div>
+      </button>
     </div>
 
     <div class="section-label">📄 履歴書・自己紹介書（大学様式）</div>
@@ -974,6 +979,7 @@ const flows = {
       { id:'tool_tensaku_claude', icon:'🤖', color:'ch-coral',  name:'ES添削 キャリ爺版', desc:'対話形式で一緒に作成' },
       { id:'tool_tensaku_hikaku', icon:'⚖️', color:'ch-purple', name:'ES添削 比較版',    desc:'Claude＆Gemini 同時比較' },
       { id:'tool_tensaku_prompt', icon:'🌱', color:'ch-green',  name:'ES添削プロンプト作成', desc:'API不要｜どのAIでも使える' },
+      { id:'tool_tensaku_why', icon:'🌱', color:'ch-teal',  name:'ES添削 新Why版 NEW 2026-12-17', desc:'Whyに「例」と「面談での一言」つき｜どのAIでも' },
     ]
   },
 
@@ -1440,6 +1446,7 @@ const flows = {
   tool_tensaku_claude: { isToolLink: true, url:'https://tanukin0423.github.io/es-bunseki/', name:'ES添削 キャリ爺版', icon:'🤖', desc:'キャリ爺監修のES添削ツール。学生と対話形式で一緒にESを作成。' },
   tool_tensaku_hikaku: { isToolLink: true, url:'https://tanukin0423.github.io/es-tensaku/', name:'ES添削 比較版', icon:'⚖️', desc:'Claude＆Geminiを同時比較できる添削ツール。2つのAIの視点を活用。' },
   tool_tensaku_prompt: { isToolLink: true, url:'https://tanukin0423.github.io/shukatsu-no-ki-system/es-tensaku-prompt.html', name:'ES添削プロンプト作成', icon:'🌱', desc:'APIキー不要。ChatGPT・Claude・Geminiなど、どのAIでも使える添削プロンプトを自動生成。単項目・複数項目一括に対応。' },
+  tool_tensaku_why: { isToolLink: true, url:'https://tanukin0423.github.io/shukatsu-no-ki-system/es-tensaku-why.html', name:'ES添削 新Why版（どのAIでも）', icon:'🌱', desc:'【2026-12-17作成】原文・設問・志望企業を入れると、どのAI（ChatGPT・Claude・Gemini）でも使える添削プロンプトができる。APIキー不要。添削は「原文→赤字添削→Why・How・More better→修正ポイント→修正後→200字版→400字版」。Whyは「問い＋例（選択肢）＋面談での一言」で、学生が自分の動機を思い出しやすい。' },
   tool_mentai15:   { isToolLink: true, url:'https://tanukin0423.github.io/mentai15days/', name:'15日間の面接練習サイト', icon:'📅', desc:'1日1問・15日間で面接の頻出質問を完全攻略。毎日声に出して練習しよう。' },
   tool_mentai_pdf: { isToolLink: true, url:'https://tanukin0423.github.io/claude-2603/mentai15sheet.pdf', name:'面接質問15選攻略ノート（PDF）', icon:'⬇️', desc:'面接頻出15問の攻略ノート。印刷して手元に置いて使おう。' },
   tool_webtest_guide: { isToolLink: true, url:'https://tanukin0423.github.io/shukatsu-6-test/webtest-guide.html', name:'Webテスト見分け方ガイド', icon:'🔍', desc:'URLでテスト種別を即判定。業界別傾向・受検前チェックリスト付き。' },
